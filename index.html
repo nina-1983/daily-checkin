@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C8B4A8">
+    <meta name="description" content="Your daily morning ritual — one focus, your anchors, a clear head.">
+    
+    <!-- iOS meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Check-In">
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Daily%20Check-In%22%2C%22short_name%22%3A%22Check-In%22%2C%22description%22%3A%22Your%20daily%20morning%20ritual%20%E2%80%94%20one%20focus%2C%20your%20anchors%2C%20a%20clear%20head.%22%2C%22start_url%22%3A%22%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F4EFE6%22%2C%22theme_color%22%3A%22%23C8B4A8%22%2C%22scope%22%3A%22%2F%22%2C%22orientation%22%3A%22portrait-primary%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520fill%253D%2527%2523C8B4A8%2527%2520width%253D%2527192%2527%2520height%253D%2527192%2527%252F%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%252796%2527%2520font-size%253D%2527100%2527%2520dominant-baseline%253D%2527middle%2527%2520text-anchor%253D%2527middle%2527%2520font-family%253D%2527system-ui%2527%2520fill%253D%2527%2523F4EFE6%2527%253E%25E2%259C%2593%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520512%2520512%2527%253E%253Crect%2520fill%253D%2527%2523C8B4A8%2527%2520width%253D%2527512%2527%2520height%253D%2527512%2527%252F%253E%253Ctext%2520x%253D%2527256%2527%2520y%253D%2527256%2527%2520font-size%253D%2527280%2527%2520dominant-baseline%253D%2527middle%2527%2520text-anchor%253D%2527middle%2527%2520font-family%253D%2527system-ui%2527%2520fill%253D%2527%2523F4EFE6%2527%253E%25E2%259C%2593%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22maskable%22%7D%5D%7D">
+    
+    <title>Daily Check-In</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@400;500&display=swap');
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            max-height: 100dvh;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #F4EFE6 0%, #E8E0D8 100%);
+            color: #3D3D38;
+            padding: max(env(safe-area-inset-top), 1rem) max(env(safe-area-inset-right), 1rem) max(env(safe-area-inset-bottom), 1rem) max(env(safe-area-inset-left), 1rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #5F5C54;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .date {
+            font-size: 0.95rem;
+            color: #999;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #7A8576;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            border: 1px solid #D4C9BC;
+            border-radius: 8px;
+            background: #FAFAF8;
+            color: #3D3D38;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #A8945F;
+            background: #FFF;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background-color: rgba(168, 148, 95, 0.05);
+        }
+
+        input[type="checkbox"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #D4C9BC;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #FFF;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        input[type="checkbox"]:checked {
+            background: #A8945F;
+            border-color: #A8945F;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M13.5 2.5L6 10l-3.5-3.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 12px;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            font-weight: 500;
+            color: #3D3D38;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-save {
+            background: #A8945F;
+            color: #FFF;
+            box-shadow: 0 4px 12px rgba(168, 148, 95, 0.3);
+        }
+
+        .btn-save:hover {
+            background: #9A8554;
+            box-shadow: 0 6px 16px rgba(168, 148, 95, 0.4);
+        }
+
+        .btn-save:active {
+            transform: scale(0.98);
+        }
+
+        .btn-prev,
+        .btn-next {
+            background: #E5D9C8;
+            color: #5F5C54;
+        }
+
+        .btn-prev:hover,
+        .btn-next:hover {
+            background: #D9CCBB;
+        }
+
+        .btn-clear {
+            background: #D9CCBB;
+            color: #5F5C54;
+        }
+
+        .btn-clear:hover {
+            background: #CDBED1;
+        }
+
+        .date-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: space-between;
+        }
+
+        .date-selector {
+            padding: 0.5rem 1rem;
+            font-family: 'DM Sans', sans-serif;
+            border: 1px solid #D4C9BC;
+            border-radius: 6px;
+            background: #FAFAF8;
+            color: #3D3D38;
+            font-size: 0.95rem;
+        }
+
+        .date-selector:focus {
+            outline: none;
+            border-color: #A8945F;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .feedback.success {
+            background: rgba(168, 148, 95, 0.1);
+            color: #5F5C54;
+            border-left: 3px solid #A8945F;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 16px;
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            input[type="text"],
+            textarea {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="date-nav">
+            <button class="btn-prev">← Previous</button>
+            <select class="date-selector" id="dateSelector"></select>
+            <button class="btn-next">Next →</button>
+        </div>
+
+        <h1>Check In</h1>
+        <div class="date" id="currentDate"></div>
+
+        <form id="checkInForm">
+            <!-- Intention Section -->
+            <div class="section">
+                <div class="section-label">How do you want to feel?</div>
+                <input type="text" id="feeling" placeholder="E.g. calm, focused, energized..." autocomplete="off">
+            </div>
+
+            <!-- Main Focus -->
+            <div class="section">
+                <div class="section-label">One main focus</div>
+                <input type="text" id="mainFocus" placeholder="What's the one thing that matters most today?" autocomplete="off">
+            </div>
+
+            <!-- Bonus Tasks -->
+            <div class="section">
+                <div class="section-label">Bonus tasks</div>
+                <textarea id="bonusTasks" placeholder="Additional things you'd like to do, if there's room..."></textarea>
+            </div>
+
+            <!-- Anchor Habits -->
+            <div class="section">
+                <div class="section-label">Anchor habits</div>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="movement">
+                        <label for="movement">Movement</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="journal">
+                        <label for="journal">Journal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="breathPause">
+                        <label for="breathPause">Breath / Pause</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="section">
+                <div class="section-label">Notes</div>
+                <textarea id="notes" placeholder="Anything else on your mind..."></textarea>
+            </div>
+
+            <div class="feedback" id="feedback">Saved ✓</div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-save">Save Check-In</button>
+                <button type="button" class="btn-clear">Clear</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Register service worker for offline support
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(
+                'data:application/javascript,' + encodeURIComponent(`
+                    const CACHE_NAME = 'daily-checkin-v1';
+                    const urlsToCache = [
+                        '/',
+                    ];
+
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME).then(cache => {
+                                return cache.addAll(urlsToCache).catch(() => {});
+                            })
+                        );
+                        self.skipWaiting();
+                    });
+
+                    self.addEventListener('activate', event => {
+                        event.waitUntil(
+                            caches.keys().then(cacheNames => {
+                                return Promise.all(
+                                    cacheNames.map(cacheName => {
+                                        if (cacheName !== CACHE_NAME) {
+                                            return caches.delete(cacheName);
+                                        }
+                                    })
+                                );
+                            })
+                        );
+                        self.clients.claim();
+                    });
+
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request).then(response => {
+                                return response || fetch(event.request).then(response => {
+                                    if (!response || response.status !== 200 || response.type === 'error') {
+                                        return response;
+                                    }
+                                    const responseToCache = response.clone();
+                                    caches.open(CACHE_NAME).then(cache => {
+                                        cache.put(event.request, responseToCache);
+                                    });
+                                    return response;
+                                }).catch(() => {
+                                    return caches.match('/');
+                                });
+                            })
+                        );
+                    });
+                `)
+            ).catch(() => {});
+        }
+
+        // Data management
+        const APP_KEY = 'dailyCheckinData';
+
+        function getDateKey(date = new Date()) {
+            return date.toISOString().split('T')[0];
+        }
+
+        function getAllEntries() {
+            const stored = localStorage.getItem(APP_KEY);
+            return stored ? JSON.parse(stored) : {};
+        }
+
+        function saveEntry(dateKey, data) {
+            const allEntries = getAllEntries();
+            allEntries[dateKey] = data;
+            localStorage.setItem(APP_KEY, JSON.stringify(allEntries));
+        }
+
+        function getEntry(dateKey) {
+            const allEntries = getAllEntries();
+            return allEntries[dateKey] || {};
+        }
+
+        function formatDate(date) {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-GB', options);
+        }
+
+        // UI Management
+        let currentDate = new Date();
+
+        const form = document.getElementById('checkInForm');
+        const feeling = document.getElementById('feeling');
+        const mainFocus = document.getElementById('mainFocus');
+        const bonusTasks = document.getElementById('bonusTasks');
+        const movement = document.getElementById('movement');
+        const journal = document.getElementById('journal');
+        const breathPause = document.getElementById('breathPause');
+        const notes = document.getElementById('notes');
+        const dateDisplay = document.getElementById('currentDate');
+        const dateSelector = document.getElementById('dateSelector');
+        const feedback = document.getElementById('feedback');
+        const btnPrev = document.querySelector('.btn-prev');
+        const btnNext = document.querySelector('.btn-next');
+        const btnClear = document.querySelector('.btn-clear');
+
+        function loadEntry() {
+            const dateKey = getDateKey(currentDate);
+            const entry = getEntry(dateKey);
+
+            feeling.value = entry.feeling || '';
+            mainFocus.value = entry.mainFocus || '';
+            bonusTasks.value = entry.bonusTasks || '';
+            movement.checked = entry.movement || false;
+            journal.checked = entry.journal || false;
+            breathPause.checked = entry.breathPause || false;
+            notes.value = entry.notes || '';
+
+            dateDisplay.textContent = formatDate(currentDate);
+            dateSelector.value = dateKey;
+
+            // Disable next button if on today or future
+            const today = getDateKey();
+            btnNext.disabled = dateKey >= today;
+        }
+
+        function populateDateSelector() {
+            const allEntries = getAllEntries();
+            const dates = Object.keys(allEntries).sort().reverse();
+            const today = getDateKey();
+
+            dateSelector.innerHTML = '';
+
+            // Add today
+            const todayOption = document.createElement('option');
+            todayOption.value = today;
+            todayOption.textContent = 'Today';
+            dateSelector.appendChild(todayOption);
+
+            // Add past entries
+            dates.forEach(date => {
+                if (date !== today) {
+                    const option = document.createElement('option');
+                    option.value = date;
+                    const dateObj = new Date(date);
+                    option.textContent = formatDate(dateObj);
+                    dateSelector.appendChild(option);
+                }
+            });
+        }
+
+        function saveCurrentEntry() {
+            const dateKey = getDateKey(currentDate);
+            const data = {
+                feeling: feeling.value,
+                mainFocus: mainFocus.value,
+                bonusTasks: bonusTasks.value,
+                movement: movement.checked,
+                journal: journal.checked,
+                breathPause: breathPause.checked,
+                notes: notes.value,
+            };
+            saveEntry(dateKey, data);
+
+            // Show feedback
+            feedback.style.display = 'block';
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 2000);
+
+            populateDateSelector();
+        }
+
+        // Event listeners
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            saveCurrentEntry();
+        });
+
+        btnClear.addEventListener('click', () => {
+            if (confirm('Clear this entry?')) {
+                feeling.value = '';
+                mainFocus.value = '';
+                bonusTasks.value = '';
+                movement.checked = false;
+                journal.checked = false;
+                breathPause.checked = false;
+                notes.value = '';
+                saveCurrentEntry();
+            }
+        });
+
+        btnPrev.addEventListener('click', () => {
+            saveCurrentEntry();
+            currentDate.setDate(currentDate.getDate() - 1);
+            loadEntry();
+        });
+
+        btnNext.addEventListener('click', () => {
+            saveCurrentEntry();
+            currentDate.setDate(currentDate.getDate() + 1);
+            loadEntry();
+        });
+
+        dateSelector.addEventListener('change', () => {
+            saveCurrentEntry();
+            currentDate = new Date(dateSelector.value + 'T00:00:00');
+            loadEntry();
+        });
+
+        // Auto-save on change (optional)
+        [feeling, mainFocus, bonusTasks, movement, journal, breathPause, notes].forEach(field => {
+            field.addEventListener('change', saveCurrentEntry);
+        });
+
+        // Initialize
+        loadEntry();
+        populateDateSelector();
+    </script>
+</body>
+</html>
